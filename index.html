@@ -1,423 +1,1116 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOUL SOCIETY // JEE Advanced 2028 Digital Error Notebook</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEE Error Notebook // Mistake Grimoire</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: UI + Handwritten Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Indie+Flower&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            caveat: ['Caveat', 'cursive'],
+            patrick: ['"Patrick Hand"', 'cursive'],
+            kalam: ['Kalam', 'cursive'],
+            indie: ['"Indie Flower"', 'cursive'],
+          },
+          colors: {
+            obsidian: '#090d16',
+            panel: '#111827',
+            card: '#161f33',
+            accent: '#38bdf8',
+          }
         }
-    </script>
-    <style>
-        body {
-            background-color: #05060b;
-            background-image:
-                radial-gradient(circle at 15% 12%, rgba(0, 212, 255, 0.08) 0%, transparent 42%),
-                radial-gradient(circle at 85% 85%, rgba(255, 42, 95, 0.08) 0%, transparent 45%);
-            color: #e2e8f0;
-        }
-        .vault-card {
-            background: rgba(11, 14, 25, 0.92);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(27, 34, 56, 0.95);
-        }
-    </style>
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #26334d; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+    /* Lined Notebook Paper Effect */
+    .notebook-paper {
+      background-color: #0e1525;
+      background-image:
+        linear-gradient(90deg, transparent 39px, rgba(244, 63, 94, 0.35) 39px, rgba(244, 63, 94, 0.35) 41px, transparent 41px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(148, 163, 184, 0.14) 31px,
+          rgba(148, 163, 184, 0.14) 32px
+        );
+      line-height: 32px;
+      padding: 6px 16px 12px 52px;
+      min-height: 192px;
+      background-attachment: local;
+    }
+
+    .notebook-paper:focus {
+      outline: none;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+
+    .notebook-paper:empty:before {
+      content: attr(data-placeholder);
+      color: #64748b;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* Rendered Notebook Paper on Saved Cards */
+    .notebook-card-notes {
+      background-color: #0c1220;
+      background-image:
+        linear-gradient(90deg, transparent 27px, rgba(244, 63, 94, 0.28) 27px, rgba(244, 63, 94, 0.28) 28px, transparent 28px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 27px,
+          rgba(148, 163, 184, 0.11) 27px,
+          rgba(148, 163, 184, 0.11) 28px
+        );
+      line-height: 28px;
+      padding: 4px 12px 8px 38px;
+    }
+
+    /* Drag-over active state */
+    .drop-active {
+      border-color: #38bdf8 !important;
+      background-color: rgba(56, 189, 248, 0.1) !important;
+      transform: scale(1.01);
+    }
+  </style>
 </head>
-<body class="min-h-screen antialiased pb-16">
-    <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+<body class="bg-obsidian text-slate-100 min-h-screen font-sans selection:bg-sky-500/30 selection:text-sky-200">
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
-        <!-- Header -->
-        <header class="vault-card rounded-2xl p-5 sm:p-6 relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-400 via-amber-400 to-rose-500"></div>
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2 mb-1">
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
-                            ERROR NOTEBOOK // ZERO BLIND SPOTS
-                        </span>
-                        <span id="vault-status" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
-                            💾 DUAL-VAULT: READY
-                        </span>
-                    </div>
-                    <h1 class="text-xl sm:text-2xl font-extrabold text-white">JEE Mistake & Concept Trap Vault</h1>
-                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Auto-saved in <code class="text-cyan-300">localStorage</code> + <code class="text-amber-300">IndexedDB</code>. Log every trap once and revise before tests.</p>
-                </div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900/95 border border-sky-500/40 text-slate-100 shadow-2xl backdrop-blur-md text-sm font-medium transition-all">
+    <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+    <span id="toastMsg">Saved!</span>
+  </div>
 
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="copyNotebookCode()" class="px-3 py-2 rounded-xl bg-cyan-950/70 hover:bg-cyan-900/80 text-cyan-300 border border-cyan-500/40 font-mono text-xs font-bold transition">
-                        Copy Code
-                    </button>
-                    <button onclick="pasteNotebookCode()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700 font-mono text-xs font-bold transition">
-                        Paste Code
-                    </button>
-                    <button onclick="exportNotebookJson()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-mono text-xs font-bold transition">
-                        Export JSON
-                    </button>
-                    <label class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-mono text-xs font-bold transition cursor-pointer">
-                        Import
-                        <input type="file" accept=".json" onchange="importNotebookJson(event)" class="hidden">
-                    </label>
-                </div>
-            </div>
-        </header>
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-obsidian/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500/20 to-indigo-600/20 border border-sky-400/40 flex items-center justify-center text-sky-400 shadow-lg shadow-sky-500/10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">JEE ERROR NOTEBOOK</h1>
+            <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">AIR-1 Vault</span>
+          </div>
+          <p class="text-xs text-slate-400">Drag & Drop Questions • Multi-Color Handwritten Mistake Log</p>
+        </div>
+      </div>
 
-        <!-- Form + Stats -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <form onsubmit="addMistake(event)" class="lg:col-span-7 vault-card rounded-2xl p-5 space-y-4">
-                <h2 class="text-base font-bold text-white">✍️ Log New Mistake</h2>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-mono text-slate-400 mb-1">Subject / Branch</label>
-                        <select id="err-subject" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
-                            <option value="Physics">Physics</option>
-                            <option value="Maths">Maths</option>
-                            <option value="Organic Chemistry" selected>Organic Chemistry</option>
-                            <option value="Physical Chemistry">Physical Chemistry</option>
-                            <option value="Inorganic Chemistry">Inorganic Chemistry</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-mono text-slate-400 mb-1">Trap Type</label>
-                        <select id="err-type" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
-                            <option value="Concept / Rule Trap">Concept / Rule Trap</option>
-                            <option value="Longest Chain / Locant Trap">Longest Chain / Locant Trap</option>
-                            <option value="Calculation / Sign Slip">Calculation / Sign Slip</option>
-                            <option value="Reading / Edge Case">Reading / Edge Case</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-mono text-slate-400 mb-1">Chapter / Topic</label>
-                    <input id="err-topic" type="text" required placeholder="e.g., IUPAC Nomenclature, Conic Sections, Projectile Motion" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-mono text-slate-400 mb-1">What went wrong?</label>
-                    <textarea id="err-mistake" rows="2" required placeholder="e.g., Missed terminal =CH2 carbon so counted 7 carbons instead of 8 (oct-7-ene)..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-mono text-slate-400 mb-1">Correct Rule / Takeaway</label>
-                    <textarea id="err-fix" rows="2" required placeholder="e.g., Select longest continuous C chain with principal group & unsaturation; give lowest locant to -SO3H." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
-                </div>
-
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm transition">
-                    + Save Mistake to Vault
-                </button>
-            </form>
-
-            <!-- Summary & Filter -->
-            <div class="lg:col-span-5 vault-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
-                <div>
-                    <h2 class="text-base font-bold text-white mb-3">📊 Vault Snapshot</h2>
-                    <div class="grid grid-cols-2 gap-3 mb-4">
-                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
-                            <div class="text-[11px] font-mono text-slate-400">TOTAL LOGGED</div>
-                            <div id="stat-total" class="text-2xl font-mono font-black text-cyan-400 mt-0.5">0</div>
-                        </div>
-                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
-                            <div class="text-[11px] font-mono text-slate-400">MASTERED</div>
-                            <div id="stat-mastered" class="text-2xl font-mono font-black text-emerald-400 mt-0.5">0</div>
-                        </div>
-                    </div>
-
-                    <label class="block text-xs font-mono text-slate-400 mb-1.5">Filter by Subject</label>
-                    <select id="filter-subject" onchange="renderEntries()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400 mb-3">
-                        <option value="ALL">All Subjects</option>
-                        <option value="Physics">Physics</option>
-                        <option value="Maths">Maths</option>
-                        <option value="Organic Chemistry">Organic Chemistry</option>
-                        <option value="Physical Chemistry">Physical Chemistry</option>
-                        <option value="Inorganic Chemistry">Inorganic Chemistry</option>
-                    </select>
-
-                    <input id="search-text" oninput="renderEntries()" type="text" placeholder="Search topic, rule, or mistake..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
-                </div>
-
-                <div class="text-[11px] font-mono text-slate-400 bg-slate-950/80 border border-slate-800 rounded-xl p-3">
-                    Tip: Re-read unmastered entries for 10 mins before weekly tests so the exact same trap never costs marks twice.
-                </div>
-            </div>
+      <!-- Stats & Backup Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="hidden md:flex items-center gap-3 px-3 py-1.5 rounded-xl bg-panel border border-slate-800 text-xs">
+          <div><span class="text-slate-400">Logged:</span> <strong id="statTotal" class="text-white">0</strong></div>
+          <span class="text-slate-700">|</span>
+          <div><span class="text-slate-400">Unrevised:</span> <strong id="statUnrevised" class="text-rose-400">0</strong></div>
+          <span class="text-slate-700">|</span>
+          <div><span class="text-slate-400">Mastered:</span> <strong id="statMastered" class="text-emerald-400">0</strong></div>
         </div>
 
-        <!-- Entries List -->
-        <section class="space-y-3" id="entries-list"></section>
+        <button onclick="exportBackup()" title="Download JSON Backup" class="px-3 py-2 rounded-xl bg-panel hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-300 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Export</span>
+        </button>
+
+        <label title="Restore from JSON Backup" class="cursor-pointer px-3 py-2 rounded-xl bg-panel hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-300 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          <span>Import</span>
+          <input type="file" id="importInput" accept=".json" class="hidden" onchange="importBackup(event)" />
+        </label>
+
+        <button onclick="openEditorModal()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs sm:text-sm shadow-lg shadow-sky-500/20 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span>Log Error</span>
+        </button>
+      </div>
     </div>
 
-    <script>
-        const LS_KEY = 'jee_error_notebook_v2';
-        const DB_NAME = 'JeeErrorNotebookVaultDB';
-        const STORE_NAME = 'error_entries_store';
+    <!-- Subject Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex flex-col gap-2.5">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button onclick="setSubject('ALL')" id="tab-ALL" class="subj-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border whitespace-nowrap">
+          All Subjects <span id="count-ALL" class="ml-1.5 px-1.5 py-0.5 text-[11px] rounded-md bg-slate-800/80">0</span>
+        </button>
+        <button onclick="setSubject('Physics')" id="tab-Physics" class="subj-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border whitespace-nowrap">
+          ⚡ Physics <span id="count-Physics" class="ml-1.5 px-1.5 py-0.5 text-[11px] rounded-md bg-slate-800/80">0</span>
+        </button>
+        <button onclick="setSubject('Chemistry')" id="tab-Chemistry" class="subj-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border whitespace-nowrap">
+          🧪 Chemistry <span id="count-Chemistry" class="ml-1.5 px-1.5 py-0.5 text-[11px] rounded-md bg-slate-800/80">0</span>
+        </button>
+        <button onclick="setSubject('Maths')" id="tab-Maths" class="subj-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border whitespace-nowrap">
+          📐 Maths <span id="count-Maths" class="ml-1.5 px-1.5 py-0.5 text-[11px] rounded-md bg-slate-800/80">0</span>
+        </button>
+      </div>
 
-        const SEED_ENTRIES = [
-            {
-                id: 'seed_1',
-                date: '2026-12-08',
-                subject: 'Physics',
-                type: 'Concept / Rule Trap',
-                topic: 'Projectile Motion — Velocity Change vs Speed Change',
-                mistake: 'Confused magnitude of change in velocity with change in speed on returning to same horizontal level.',
-                fix: 'Returning to same level gives |Δv| = 2u sinθ, while change in speed (|v| - |u|) is 0. At t = 2s and t = 4s for T = 6s, angle 30° repeats symmetrically.',
-                mastered: false
-            },
-            {
-                id: 'seed_2',
-                date: '2026-12-08',
-                subject: 'Organic Chemistry',
-                type: 'Concept / Rule Trap',
-                topic: 'IUPAC Nomenclature — Priority (-COOH vs -CHO)',
-                mistake: 'Treated aldehyde as principal group when both -COOH and -CHO are present.',
-                fix: '-COOH takes priority (-oic acid), and aldehyde carbon in the main chain is prefixed as oxo.',
-                mastered: false
-            }
-        ];
+      <!-- Chemistry Sub-Division Tabs (Visible when Chemistry is active) -->
+      <div id="chemSubBar" class="hidden items-center gap-2 pl-1 flex-wrap">
+        <span class="text-[11px] uppercase tracking-wider font-semibold text-emerald-400/90 mr-1">Chem Branch:</span>
+        <button onclick="setChemBranch('ALL')" id="chem-ALL" class="chem-tab px-3 py-1 rounded-lg text-xs font-medium border transition">All Chem</button>
+        <button onclick="setChemBranch('Physical')" id="chem-Physical" class="chem-tab px-3 py-1 rounded-lg text-xs font-medium border transition">⚗️ Physical</button>
+        <button onclick="setChemBranch('Organic')" id="chem-Organic" class="chem-tab px-3 py-1 rounded-lg text-xs font-medium border transition">🧬 Organic</button>
+        <button onclick="setChemBranch('Inorganic')" id="chem-Inorganic" class="chem-tab px-3 py-1 rounded-lg text-xs font-medium border transition">💎 Inorganic</button>
+      </div>
+    </div>
+  </header>
 
-        let entries = loadSync();
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <!-- Quick Drop Banner + Search/Filters -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-6">
+      <!-- Quick Drag & Drop Launcher -->
+      <div id="quickDropZone" onclick="openEditorModal()" class="lg:col-span-5 rounded-2xl border-2 border-dashed border-slate-700/80 hover:border-sky-400/70 bg-panel/60 hover:bg-panel p-4 flex items-center gap-4 cursor-pointer transition group">
+        <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 group-hover:scale-105 transition shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-white group-hover:text-sky-300 transition">Drop Question Screenshot Here or Click to Add</p>
+          <p class="text-xs text-slate-400 mt-0.5">Supports Drag & Drop, File Upload, or <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-200 border border-slate-700">Ctrl + V</kbd> paste inside editor</p>
+        </div>
+      </div>
 
-        function loadSync() {
-            try {
-                const raw = localStorage.getItem(LS_KEY);
-                if (!raw) return structuredClone(SEED_ENTRIES);
-                const parsed = JSON.parse(raw);
-                return Array.isArray(parsed) ? parsed : structuredClone(SEED_ENTRIES);
-            } catch (e) {
-                return structuredClone(SEED_ENTRIES);
-            }
-        }
+      <!-- Filters Bar -->
+      <div class="lg:col-span-7 rounded-2xl bg-panel border border-slate-800/80 p-3.5 flex flex-wrap items-center gap-2.5">
+        <div class="relative flex-1 min-w-[180px]">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" id="searchInput" oninput="renderCards()" placeholder="Search chapter, mistake, trigger..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-obsidian border border-slate-700/80 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+        </div>
 
-        function openDB() {
-            return new Promise((resolve, reject) => {
-                if (!window.indexedDB) return reject('no idb');
-                const req = indexedDB.open(DB_NAME, 1);
-                req.onupgradeneeded = (e) => {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains(STORE_NAME)) {
-                        db.createObjectStore(STORE_NAME);
-                    }
-                };
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = () => reject(req.error);
-            });
-        }
+        <select id="tagFilter" onchange="renderCards()" class="px-3 py-2 rounded-xl bg-obsidian border border-slate-700/80 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-sky-400">
+          <option value="ALL">All Error Types</option>
+          <option value="Misread / Silly Trap">⚠️ Misread / Silly Trap</option>
+          <option value="Concept Gap">🧠 Concept Gap</option>
+          <option value="Calculation Slip">🔢 Calculation Slip</option>
+          <option value="Formula Forgotten">📜 Formula Forgotten</option>
+          <option value="Time Trap">⏱️ Time Trap</option>
+        </select>
 
-        async function saveToIDB(payload) {
-            try {
-                const db = await openDB();
-                const tx = db.transaction(STORE_NAME, 'readwrite');
-                tx.objectStore(STORE_NAME).put(payload, 'notebook_data');
-            } catch (e) {}
-        }
+        <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-obsidian border border-slate-700/80 text-xs sm:text-sm text-slate-300 cursor-pointer select-none">
+          <input type="checkbox" id="unrevisedOnly" onchange="renderCards()" class="rounded bg-slate-800 border-slate-600 text-sky-500 focus:ring-0" />
+          <span>Unrevised Only</span>
+        </label>
+      </div>
+    </div>
 
-        async function loadFromIDB() {
-            try {
-                const db = await openDB();
-                return await new Promise((resolve) => {
-                    const tx = db.transaction(STORE_NAME, 'readonly');
-                    const req = tx.objectStore(STORE_NAME).get('notebook_data');
-                    req.onsuccess = () => resolve(req.result || null);
-                    req.onerror = () => resolve(null);
-                });
-            } catch (e) {
-                return null;
-            }
-        }
+    <!-- Error Entries Grid -->
+    <div id="entriesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
 
-        function persistEntries() {
-            const payload = { updatedAt: Date.now(), items: entries };
-            try {
-                localStorage.setItem(LS_KEY, JSON.stringify(entries));
-                localStorage.setItem(LS_KEY + '_meta', JSON.stringify({ updatedAt: payload.updatedAt }));
-                const el = document.getElementById('vault-status');
-                if (el) el.textContent = '💾 DUAL-VAULT: SAVED';
-            } catch (e) {}
-            saveToIDB(payload);
-        }
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-2xl bg-panel/40 border border-slate-800/80">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-800/80 flex items-center justify-center text-2xl mb-3">📓</div>
+      <h3 class="text-base font-semibold text-white">No error logs in this view yet</h3>
+      <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mt-1">Drag & drop a JEE question screenshot, attach your mistake photo, and scribble your trigger rule in handwritten ink.</p>
+      <button onclick="openEditorModal()" class="mt-4 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs sm:text-sm transition">
+        + Add Your First Mistake
+      </button>
+    </div>
+  </main>
 
-        function addMistake(e) {
-            e.preventDefault();
-            const subject = document.getElementById('err-subject').value;
-            const type = document.getElementById('err-type').value;
-            const topic = document.getElementById('err-topic').value.trim();
-            const mistake = document.getElementById('err-mistake').value.trim();
-            const fix = document.getElementById('err-fix').value.trim();
-            if (!topic || !mistake || !fix) return;
+  <!-- ADD / EDIT ERROR MODAL -->
+  <div id="editorModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-panel border border-slate-700/90 rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="px-5 py-3.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+          <h2 id="modalTitle" class="text-base sm:text-lg font-bold text-white">Log New JEE Mistake</h2>
+        </div>
+        <button onclick="closeEditorModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
 
-            entries.unshift({
-                id: 'err_' + Date.now(),
-                date: new Date().toISOString().slice(0, 10),
-                subject,
-                type,
-                topic,
-                mistake,
-                fix,
-                mastered: false
-            });
+      <!-- Modal Body -->
+      <div class="p-5 space-y-5 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="editEntryId" />
 
-            document.getElementById('err-topic').value = '';
-            document.getElementById('err-mistake').value = '';
-            document.getElementById('err-fix').value = '';
+        <!-- Row 1: Subject, Chem Branch, Chapter, Error Type -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Subject</label>
+            <select id="formSubject" onchange="toggleModalChemBranch()" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+              <option value="Physics">⚡ Physics</option>
+              <option value="Chemistry">🧪 Chemistry</option>
+              <option value="Maths">📐 Maths</option>
+            </select>
+          </div>
 
-            persistEntries();
-            renderEntries();
-            toast('Mistake auto-saved to Error Notebook!', 'ok');
-        }
+          <div id="modalChemBranchWrap" class="hidden">
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Chemistry Branch</label>
+            <select id="formChemBranch" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-emerald-500/40 text-sm text-white focus:outline-none focus:border-emerald-400">
+              <option value="Physical">⚗️ Physical Chemistry</option>
+              <option value="Organic">🧬 Organic Chemistry</option>
+              <option value="Inorganic">💎 Inorganic Chemistry</option>
+            </select>
+          </div>
 
-        function toggleMastered(id) {
-            const item = entries.find(x => x.id === id);
-            if (!item) return;
-            item.mastered = !item.mastered;
-            persistEntries();
-            renderEntries();
-        }
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Chapter / Topic</label>
+            <input type="text" id="formChapter" placeholder="e.g. Conic Sections - Parabola" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+          </div>
 
-        function deleteEntry(id) {
-            entries = entries.filter(x => x.id !== id);
-            persistEntries();
-            renderEntries();
-            toast('Entry removed.', 'info');
-        }
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Mistake Category</label>
+            <select id="formTag" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+              <option value="Misread / Silly Trap">⚠️ Misread / Silly Trap</option>
+              <option value="Concept Gap">🧠 Concept Gap</option>
+              <option value="Calculation Slip">🔢 Calculation Slip</option>
+              <option value="Formula Forgotten">📜 Formula Forgotten</option>
+              <option value="Time Trap">⏱️ Time Trap</option>
+            </select>
+          </div>
+        </div>
 
-        function renderEntries() {
-            const subj = document.getElementById('filter-subject').value;
-            const q = document.getElementById('search-text').value.trim().toLowerCase();
-
-            document.getElementById('stat-total').textContent = entries.length;
-            document.getElementById('stat-mastered').textContent = entries.filter(x => x.mastered).length;
-
-            const filtered = entries.filter(item => {
-                const matchSubj = (subj === 'ALL' || item.subject === subj);
-                const blob = `${item.topic} ${item.mistake} ${item.fix} ${item.type}`.toLowerCase();
-                const matchText = (!q || blob.includes(q));
-                return matchSubj && matchText;
-            });
-
-            const list = document.getElementById('entries-list');
-            if (!filtered.length) {
-                list.innerHTML = `<div class="vault-card rounded-2xl p-8 text-center text-slate-400 text-sm">No matching entries found. Log a mistake above to lock it in.</div>`;
-                return;
-            }
-
-            list.innerHTML = filtered.map(item => `
-                <div class="vault-card rounded-2xl p-4 sm:p-5 border ${item.mastered ? 'border-emerald-500/35 opacity-80' : 'border-slate-800'}">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">${esc(item.subject)}</span>
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/25">${esc(item.type)}</span>
-                            <span class="text-[11px] font-mono text-slate-500">${esc(item.date)}</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="toggleMastered('${item.id}')" class="px-2.5 py-1 rounded-lg text-xs font-mono border transition ${item.mastered ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-cyan-400'}">
-                                ${item.mastered ? '✓ Mastered' : 'Mark Mastered'}
-                            </button>
-                            <button onclick="deleteEntry('${item.id}')" class="px-2 py-1 rounded-lg text-xs font-mono text-rose-400 hover:bg-rose-950/50 transition">✕</button>
-                        </div>
-                    </div>
-                    <h3 class="text-base font-bold text-white mb-2">${esc(item.topic)}</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-                        <div class="bg-rose-950/20 border border-rose-500/25 rounded-xl p-3">
-                            <div class="font-mono text-[10px] text-rose-300 uppercase mb-1">Trap / Mistake</div>
-                            <div class="text-slate-200">${esc(item.mistake)}</div>
-                        </div>
-                        <div class="bg-cyan-950/20 border border-cyan-500/25 rounded-xl p-3">
-                            <div class="font-mono text-[10px] text-cyan-300 uppercase mb-1">Rule / Fix</div>
-                            <div class="text-slate-200">${esc(item.fix)}</div>
-                        </div>
-                    </div>
+        <!-- Row 2: Two Drag-and-Drop Image Boxes (Question Image & Error Attempt Image) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Slot 1: Question Image -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-semibold text-sky-300 flex items-center gap-1.5">
+                <span>1. Question Screenshot</span>
+                <span class="text-[10px] font-normal text-slate-400">(Drag & drop / Click / Ctrl+V)</span>
+              </label>
+              <button type="button" id="clearQImgBtn" onclick="clearImageSlot('question')" class="hidden text-[11px] text-rose-400 hover:underline">Remove</button>
+            </div>
+            <div id="dropZoneQuestion" tabindex="0" onclick="triggerFileInput('question')" onfocus="activePasteSlot='question'" class="relative h-44 rounded-xl border-2 border-dashed border-slate-700 hover:border-sky-400 focus:border-sky-400 bg-obsidian/90 flex flex-col items-center justify-center p-3 text-center cursor-pointer transition overflow-hidden">
+              <img id="previewQuestion" class="hidden max-h-full max-w-full object-contain rounded-lg" alt="Question Preview" />
+              <div id="placeholderQuestion" class="space-y-1.5 pointer-events-none">
+                <div class="w-9 h-9 mx-auto rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                 </div>
-            `).join('');
-        }
+                <p class="text-xs font-medium text-slate-300">Drop Question Image Here</p>
+                <p class="text-[11px] text-slate-500">or click to browse / Ctrl+V paste</p>
+              </div>
+              <input type="file" id="fileQuestion" accept="image/*" class="hidden" onchange="handleFileSelect(event, 'question')" />
+            </div>
+          </div>
 
-        function copyNotebookCode() {
-            const code = btoa(unescape(encodeURIComponent(JSON.stringify(entries))));
-            navigator.clipboard.writeText(code).then(() => toast('Error Notebook save code copied!', 'ok')).catch(() => prompt('Copy code:', code));
-        }
+          <!-- Slot 2: My Mistake / Solution Image -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-semibold text-rose-300 flex items-center gap-1.5">
+                <span>2. Error / Attempt Picture</span>
+                <span class="text-[10px] font-normal text-slate-400">(Optional rough work photo)</span>
+              </label>
+              <button type="button" id="clearEImgBtn" onclick="clearImageSlot('error')" class="hidden text-[11px] text-rose-400 hover:underline">Remove</button>
+            </div>
+            <div id="dropZoneError" tabindex="0" onclick="triggerFileInput('error')" onfocus="activePasteSlot='error'" class="relative h-44 rounded-xl border-2 border-dashed border-slate-700 hover:border-rose-400 focus:border-rose-400 bg-obsidian/90 flex flex-col items-center justify-center p-3 text-center cursor-pointer transition overflow-hidden">
+              <img id="previewError" class="hidden max-h-full max-w-full object-contain rounded-lg" alt="Error Attempt Preview" />
+              <div id="placeholderError" class="space-y-1.5 pointer-events-none">
+                <div class="w-9 h-9 mx-auto rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <p class="text-xs font-medium text-slate-300">Drop Your Mistake / Rough Work Photo</p>
+                <p class="text-[11px] text-slate-500">Click slot first to paste into this box</p>
+              </div>
+              <input type="file" id="fileError" accept="image/*" class="hidden" onchange="handleFileSelect(event, 'error')" />
+            </div>
+          </div>
+        </div>
 
-        function pasteNotebookCode() {
-            const raw = prompt('Paste Error Notebook save code:');
-            if (!raw) return;
-            try {
-                const decoded = JSON.parse(decodeURIComponent(escape(atob(raw.trim()))));
-                if (Array.isArray(decoded)) {
-                    entries = decoded;
-                    persistEntries();
-                    renderEntries();
-                    toast('Error Notebook restored!', 'ok');
-                }
-            } catch (e) {
-                toast('Invalid save code.', 'warn');
-            }
-        }
+        <!-- Row 3: Handwritten Multi-Color Notebook Editor -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <label class="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+              <span>✍️ Handwritten Mistake & Trigger Rule</span>
+            </label>
 
-        function exportNotebookJson() {
-            const blob = new Blob([JSON.stringify(entries, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'jee-error-notebook-backup.json';
-            a.click();
-            URL.revokeObjectURL(url);
-            toast('JSON backup exported.', 'info');
-        }
+            <!-- Pen Color & Font Toolbar -->
+            <div class="flex flex-wrap items-center gap-1.5 bg-obsidian px-2.5 py-1.5 rounded-xl border border-slate-700/80">
+              <span class="text-[11px] text-slate-400 mr-1">Ink:</span>
+              <button type="button" onmousedown="event.preventDefault(); applyInkColor('#f8fafc')" title="White Ink (General)" class="w-5 h-5 rounded-full bg-slate-100 border border-slate-500 hover:scale-110 transition"></button>
+              <button type="button" onmousedown="event.preventDefault(); applyInkColor('#ff5252')" title="Red Ink (Blunder / Wrong Step)" class="w-5 h-5 rounded-full bg-[#ff5252] border border-rose-300 hover:scale-110 transition"></button>
+              <button type="button" onmousedown="event.preventDefault(); applyInkColor('#38bdf8')" title="Cyan Ink (Concept / Formula)" class="w-5 h-5 rounded-full bg-[#38bdf8] border border-sky-200 hover:scale-110 transition"></button>
+              <button type="button" onmousedown="event.preventDefault(); applyInkColor('#facc15')" title="Yellow Ink (Trap / Warning)" class="w-5 h-5 rounded-full bg-[#facc15] border border-amber-200 hover:scale-110 transition"></button>
+              <button type="button" onmousedown="event.preventDefault(); applyInkColor('#4ade80')" title="Green Ink (Correct Fix / Trigger)" class="w-5 h-5 rounded-full bg-[#4ade80] border border-emerald-200 hover:scale-110 transition"></button>
+              <button type="button" onmousedown="event.preventDefault(); applyInkColor('#e879f9')" title="Magenta Ink (Key Observation)" class="w-5 h-5 rounded-full bg-[#e879f9] border border-fuchsia-200 hover:scale-110 transition"></button>
 
-        function importNotebookJson(ev) {
-            const f = ev.target.files[0];
-            if (!f) return;
-            const r = new FileReader();
-            r.onload = (e) => {
-                try {
-                    const data = JSON.parse(e.target.result);
-                    if (Array.isArray(data)) {
-                        entries = data;
-                        persistEntries();
-                        renderEntries();
-                        toast('Error Notebook imported!', 'ok');
-                    }
-                } catch (err) {
-                    toast('Invalid JSON file.', 'warn');
-                }
-            };
-            r.readAsText(f);
-        }
+              <span class="text-slate-700 mx-1">|</span>
 
-        function toast(msg, kind = 'info') {
-            const box = document.getElementById('toast-box');
-            const el = document.createElement('div');
-            const cls = kind === 'ok'
-                ? 'border-emerald-500/50 bg-slate-950 text-emerald-300'
-                : (kind === 'warn' ? 'border-amber-500/50 bg-slate-950 text-amber-300' : 'border-cyan-500/40 bg-slate-950 text-cyan-200');
-            el.className = `px-4 py-2.5 rounded-xl border text-xs font-mono shadow-xl ${cls}`;
-            el.textContent = msg;
-            box.appendChild(el);
-            setTimeout(() => el.remove(), 2800);
-        }
+              <button type="button" onmousedown="event.preventDefault(); document.execCommand('bold')" title="Bold" class="px-1.5 py-0.5 rounded text-xs font-bold text-slate-300 hover:bg-slate-800">B</button>
+              <button type="button" onmousedown="event.preventDefault(); document.execCommand('underline')" title="Underline" class="px-1.5 py-0.5 rounded text-xs underline text-slate-300 hover:bg-slate-800">U</button>
+              <button type="button" onmousedown="event.preventDefault(); toggleHighlight()" title="Highlighter Marker" class="px-1.5 py-0.5 rounded text-xs bg-amber-400/20 text-amber-300 hover:bg-amber-400/30">HL</button>
 
-        function esc(s) {
-            return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-        }
+              <span class="text-slate-700 mx-1">|</span>
 
-        window.onload = async function() {
-            const idbData = await loadFromIDB();
-            const lsMeta = JSON.parse(localStorage.getItem(LS_KEY + '_meta') || '{"updatedAt":0}');
-            if (idbData && Array.isArray(idbData.items) && (idbData.updatedAt || 0) > (lsMeta.updatedAt || 0)) {
-                entries = idbData.items;
-            }
-            persistEntries();
-            renderEntries();
+              <select id="formFont" onchange="updateEditorFont()" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-0.5 text-xs text-slate-200 focus:outline-none">
+                <option value="font-kalam">Kalam (Neat Pen)</option>
+                <option value="font-caveat">Caveat (Cursive Flow)</option>
+                <option value="font-patrick">Patrick Hand (Marker)</option>
+                <option value="font-indie">Indie Flower (Sketch)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Lined Editable Canvas -->
+          <div id="handwrittenEditor" contenteditable="true"
+               data-placeholder="Write in different colors: What mistake did I make? Why did my brain fall for the trap? What is my permanent trigger rule for next time?"
+               class="notebook-paper font-kalam text-xl rounded-xl border border-slate-700 text-slate-100"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3.5 bg-slate-900/90 border-t border-slate-800 flex items-center justify-between gap-3">
+        <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-300 cursor-pointer select-none">
+          <input type="checkbox" id="formRevised" class="rounded bg-slate-800 border-slate-600 text-emerald-500 focus:ring-0" />
+          <span>Mark as Revised / Mastered</span>
+        </label>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="closeEditorModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-medium text-slate-300 transition">Cancel</button>
+          <button type="button" onclick="saveErrorEntry()" class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-sky-500/20 transition">Save to Notebook</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX MODAL -->
+  <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4 cursor-zoom-out">
+    <div class="relative max-w-5xl max-h-[90vh] flex flex-col items-center" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="self-end mb-2 px-3 py-1 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 text-xs font-semibold">Close ✕</button>
+      <img id="lightboxImg" src="" alt="Zoomed View" class="max-h-[82vh] max-w-full rounded-xl border border-slate-700 shadow-2xl object-contain" />
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // STATE & DUAL-VAULT STORAGE MANAGEMENT
+    // ==========================================
+    const STORAGE_KEY = 'jee_error_notebook_v1';
+    const META_KEY = 'jee_error_notebook_v1_meta';
+    const DB_NAME = 'JeeErrorGrimoireVaultDB';
+    const STORE_NAME = 'grimoire_entries_store';
+    let entries = [];
+    let currentSubject = 'ALL';
+    let currentChemBranch = 'ALL';
+    let tempQuestionImg = '';
+    let tempErrorImg = '';
+    let activePasteSlot = 'question';
+
+    // Sample starter entry so the user sees how multi-color handwritten notes look immediately
+    const SAMPLE_ENTRY = {
+      id: 'sample-conic-1',
+      subject: 'Maths',
+      chemBranch: '',
+      chapter: 'Parabola — Normal & Shortest Distance (JEE Adv 2016)',
+      tag: 'Misread / Silly Trap',
+      questionImg: '',
+      errorImg: '',
+      fontClass: 'font-kalam',
+      notesHtml: `<div><font color="#ff5252"><b>MISTAKE:</b></font> <font color="#f8fafc">Option C asked for the </font><font color="#facc15"><u>x-intercept</u></font><font color="#f8fafc"> of the normal at P(4,4), but I rushed and plugged </font><font color="#ff5252">x = 0</font><font color="#f8fafc"> instead of </font><font color="#4ade80">y = 0</font><font color="#f8fafc"> into y + 2x = 12, so I dropped Option C (selected AD instead of ACD).</font></div><div><font color="#38bdf8"><b>TRIGGER RULE:</b></font> <font color="#4ade80">Always circle "x-intercept" or "y-intercept" in the question before substituting zero! Remember: normal x-intercept for y² = 4ax is 2a + at².</font></div>`,
+      revised: false,
+      createdAt: new Date().toISOString()
+    };
+
+    function openVaultDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
         };
-    </script>
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function writeVaultIDB(payload) {
+      try {
+        const db = await openVaultDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(payload, 'grimoire_state');
+      } catch (err) {
+        console.warn('IDB write skipped:', err);
+      }
+    }
+
+    async function readVaultIDB() {
+      try {
+        const db = await openVaultDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get('grimoire_state');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            entries = parsed;
+            return;
+          }
+        }
+        entries = [SAMPLE_ENTRY];
+        persistEntries(true);
+      } catch (err) {
+        console.error('Failed to load entries:', err);
+        entries = [SAMPLE_ENTRY];
+      }
+    }
+
+    async function syncFromDualVault() {
+      loadEntries();
+      const idbPayload = await readVaultIDB();
+      let lsUpdated = 0;
+      try {
+        lsUpdated = Number(JSON.parse(localStorage.getItem(META_KEY) || '{}').updatedAt || 0);
+      } catch (e) {}
+
+      if (idbPayload && Array.isArray(idbPayload.entries) && idbPayload.entries.length > 0) {
+        const idbUpdated = Number(idbPayload.updatedAt || 0);
+        const lsEmptyOrOlder = (!entries || entries.length === 0) || (idbUpdated > lsUpdated);
+        if (lsEmptyOrOlder) {
+          entries = idbPayload.entries;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+            localStorage.setItem(META_KEY, JSON.stringify({ updatedAt: idbUpdated || Date.now() }));
+          } catch (e) {}
+        }
+      }
+      updateCounters();
+      renderCards();
+    }
+
+    function persistEntries(silent = false) {
+      const updatedAt = Date.now();
+      const payload = { updatedAt, entries };
+      let lsOk = false;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        localStorage.setItem(META_KEY, JSON.stringify({ updatedAt }));
+        lsOk = true;
+      } catch (err) {
+        if (!silent) {
+          showToast('localStorage tight—saving to IndexedDB & reminding JSON export!', true);
+        }
+      }
+      writeVaultIDB(payload);
+      updateCounters();
+      if (!lsOk && !silent) return;
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const dot = document.getElementById('toastDot');
+      const text = document.getElementById('toastMsg');
+      text.textContent = msg;
+      dot.className = `w-2.5 h-2.5 rounded-full ${isError ? 'bg-rose-400' : 'bg-emerald-400'}`;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // ==========================================
+    // SUBJECT & CHEMISTRY SUB-TAB NAVIGATION
+    // ==========================================
+    function setSubject(subj) {
+      currentSubject = subj;
+      if (subj !== 'Chemistry') {
+        currentChemBranch = 'ALL';
+      }
+      updateTabStyles();
+      renderCards();
+    }
+
+    function setChemBranch(branch) {
+      currentChemBranch = branch;
+      updateTabStyles();
+      renderCards();
+    }
+
+    function updateTabStyles() {
+      const subjects = ['ALL', 'Physics', 'Chemistry', 'Maths'];
+      subjects.forEach(s => {
+        const btn = document.getElementById(`tab-${s}`);
+        if (s === currentSubject) {
+          btn.className = 'subj-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border whitespace-nowrap bg-sky-500/20 border-sky-400 text-sky-300 shadow-sm';
+        } else {
+          btn.className = 'subj-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border whitespace-nowrap bg-panel border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700';
+        }
+      });
+
+      const chemBar = document.getElementById('chemSubBar');
+      if (currentSubject === 'Chemistry') {
+        chemBar.classList.remove('hidden');
+        chemBar.classList.add('flex');
+        ['ALL', 'Physical', 'Organic', 'Inorganic'].forEach(b => {
+          const cBtn = document.getElementById(`chem-${b}`);
+          if (b === currentChemBranch) {
+            cBtn.className = 'chem-tab px-3 py-1 rounded-lg text-xs font-semibold border transition bg-emerald-500/20 border-emerald-400 text-emerald-300';
+          } else {
+            cBtn.className = 'chem-tab px-3 py-1 rounded-lg text-xs font-medium border transition bg-panel border-slate-800 text-slate-400 hover:text-slate-200';
+          }
+        });
+      } else {
+        chemBar.classList.add('hidden');
+        chemBar.classList.remove('flex');
+      }
+    }
+
+    function updateCounters() {
+      document.getElementById('count-ALL').textContent = entries.length;
+      document.getElementById('count-Physics').textContent = entries.filter(e => e.subject === 'Physics').length;
+      document.getElementById('count-Chemistry').textContent = entries.filter(e => e.subject === 'Chemistry').length;
+      document.getElementById('count-Maths').textContent = entries.filter(e => e.subject === 'Maths').length;
+
+      const mastered = entries.filter(e => e.revised).length;
+      document.getElementById('statTotal').textContent = entries.length;
+      document.getElementById('statMastered').textContent = mastered;
+      document.getElementById('statUnrevised').textContent = entries.length - mastered;
+    }
+
+    // ==========================================
+    // IMAGE COMPRESSION, DRAG-DROP & CLIPBOARD PASTE
+    // ==========================================
+    function compressImageFile(file, callback) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Please drop or select a valid image file.', true);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 1050;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > MAX_WIDTH) {
+            height = Math.round((height * MAX_WIDTH) / width);
+            width = MAX_WIDTH;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#090d16';
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          callback(compressedDataUrl);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setSlotImage(slot, dataUrl) {
+      if (slot === 'question') {
+        tempQuestionImg = dataUrl;
+        const prev = document.getElementById('previewQuestion');
+        const ph = document.getElementById('placeholderQuestion');
+        const clr = document.getElementById('clearQImgBtn');
+        if (dataUrl) {
+          prev.src = dataUrl;
+          prev.classList.remove('hidden');
+          ph.classList.add('hidden');
+          clr.classList.remove('hidden');
+        } else {
+          prev.src = '';
+          prev.classList.add('hidden');
+          ph.classList.remove('hidden');
+          clr.classList.add('hidden');
+        }
+      } else {
+        tempErrorImg = dataUrl;
+        const prev = document.getElementById('previewError');
+        const ph = document.getElementById('placeholderError');
+        const clr = document.getElementById('clearEImgBtn');
+        if (dataUrl) {
+          prev.src = dataUrl;
+          prev.classList.remove('hidden');
+          ph.classList.add('hidden');
+          clr.classList.remove('hidden');
+        } else {
+          prev.src = '';
+          prev.classList.add('hidden');
+          ph.classList.remove('hidden');
+          clr.classList.add('hidden');
+        }
+      }
+    }
+
+    function clearImageSlot(slot) {
+      setSlotImage(slot, '');
+      if (slot === 'question') document.getElementById('fileQuestion').value = '';
+      if (slot === 'error') document.getElementById('fileError').value = '';
+    }
+
+    function triggerFileInput(slot) {
+      activePasteSlot = slot;
+      document.getElementById(slot === 'question' ? 'fileQuestion' : 'fileError').click();
+    }
+
+    function handleFileSelect(event, slot) {
+      const file = event.target.files[0];
+      if (file) {
+        compressImageFile(file, (dataUrl) => {
+          setSlotImage(slot, dataUrl);
+          showToast(`${slot === 'question' ? 'Question' : 'Error'} image attached!`);
+        });
+      }
+    }
+
+    function setupDragAndDrop() {
+      // Quick drop zone on main screen -> opens modal and populates Question Image
+      const quickZone = document.getElementById('quickDropZone');
+      ['dragenter', 'dragover'].forEach(evt => {
+        quickZone.addEventListener(evt, e => {
+          e.preventDefault();
+          quickZone.classList.add('drop-active');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        quickZone.addEventListener(evt, e => {
+          e.preventDefault();
+          quickZone.classList.remove('drop-active');
+        });
+      });
+      quickZone.addEventListener('drop', e => {
+        const file = e.dataTransfer.files[0];
+        if (file) {
+          openEditorModal();
+          compressImageFile(file, dataUrl => {
+            setSlotImage('question', dataUrl);
+            showToast('Question image dropped!');
+          });
+        }
+      });
+
+      // Modal Dropzones
+      [
+        { el: document.getElementById('dropZoneQuestion'), slot: 'question' },
+        { el: document.getElementById('dropZoneError'), slot: 'error' }
+      ].forEach(({ el, slot }) => {
+        ['dragenter', 'dragover'].forEach(evt => {
+          el.addEventListener(evt, e => {
+            e.preventDefault();
+            e.stopPropagation();
+            el.classList.add('drop-active');
+          });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+          el.addEventListener(evt, e => {
+            e.preventDefault();
+            e.stopPropagation();
+            el.classList.remove('drop-active');
+          });
+        });
+        el.addEventListener('drop', e => {
+          const file = e.dataTransfer.files[0];
+          if (file) {
+            activePasteSlot = slot;
+            compressImageFile(file, dataUrl => {
+              setSlotImage(slot, dataUrl);
+              showToast(`${slot === 'question' ? 'Question' : 'Error'} image attached!`);
+            });
+          }
+        });
+      });
+
+      // Global Paste Handler (Ctrl+V screenshots)
+      document.addEventListener('paste', e => {
+        const items = (e.clipboardData || e.originalEvent.clipboardData)?.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.indexOf('image') === 0) {
+            const file = item.getAsFile();
+            if (!file) continue;
+            const modalOpen = !document.getElementById('editorModal').classList.contains('hidden');
+            if (!modalOpen) {
+              openEditorModal();
+              activePasteSlot = 'question';
+            }
+            compressImageFile(file, dataUrl => {
+              setSlotImage(activePasteSlot, dataUrl);
+              showToast(`Screenshot pasted into ${activePasteSlot === 'question' ? 'Question' : 'Error Attempt'}!`);
+            });
+            e.preventDefault();
+            break;
+          }
+        }
+      });
+    }
+
+    // ==========================================
+    // HANDWRITTEN EDITOR & INK CONTROLS
+    // ==========================================
+    function applyInkColor(hexColor) {
+      const editor = document.getElementById('handwrittenEditor');
+      editor.focus();
+      document.execCommand('styleWithCSS', false, false);
+      document.execCommand('foreColor', false, hexColor);
+    }
+
+    function toggleHighlight() {
+      const editor = document.getElementById('handwrittenEditor');
+      editor.focus();
+      document.execCommand('styleWithCSS', false, true);
+      const currentBg = document.queryCommandValue('backColor');
+      if (currentBg && currentBg !== 'rgba(0, 0, 0, 0)' && currentBg !== 'transparent') {
+        document.execCommand('backColor', false, 'transparent');
+      } else {
+        document.execCommand('backColor', false, 'rgba(250, 204, 21, 0.22)');
+      }
+    }
+
+    function updateEditorFont() {
+      const fontClass = document.getElementById('formFont').value;
+      const editor = document.getElementById('handwrittenEditor');
+      editor.classList.remove('font-kalam', 'font-caveat', 'font-patrick', 'font-indie');
+      editor.classList.add(fontClass);
+    }
+
+    // ==========================================
+    // MODAL OPEN / SAVE / EDIT / DELETE
+    // ==========================================
+    function toggleModalChemBranch() {
+      const subj = document.getElementById('formSubject').value;
+      const wrap = document.getElementById('modalChemBranchWrap');
+      if (subj === 'Chemistry') {
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+      }
+    }
+
+    function openEditorModal(entryId = null) {
+      const modal = document.getElementById('editorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      activePasteSlot = 'question';
+
+      if (entryId) {
+        const entry = entries.find(e => e.id === entryId);
+        if (!entry) return;
+        document.getElementById('modalTitle').textContent = 'Edit Mistake Entry';
+        document.getElementById('editEntryId').value = entry.id;
+        document.getElementById('formSubject').value = entry.subject;
+        toggleModalChemBranch();
+        if (entry.subject === 'Chemistry') {
+          document.getElementById('formChemBranch').value = entry.chemBranch || 'Physical';
+        }
+        document.getElementById('formChapter').value = entry.chapter || '';
+        document.getElementById('formTag').value = entry.tag || 'Misread / Silly Trap';
+        document.getElementById('formFont').value = entry.fontClass || 'font-kalam';
+        updateEditorFont();
+        document.getElementById('handwrittenEditor').innerHTML = entry.notesHtml || '';
+        document.getElementById('formRevised').checked = !!entry.revised;
+        setSlotImage('question', entry.questionImg || '');
+        setSlotImage('error', entry.errorImg || '');
+      } else {
+        document.getElementById('modalTitle').textContent = 'Log New JEE Mistake';
+        document.getElementById('editEntryId').value = '';
+        const defaultSubj = currentSubject !== 'ALL' ? currentSubject : 'Physics';
+        document.getElementById('formSubject').value = defaultSubj;
+        toggleModalChemBranch();
+        if (defaultSubj === 'Chemistry' && currentChemBranch !== 'ALL') {
+          document.getElementById('formChemBranch').value = currentChemBranch;
+        }
+        document.getElementById('formChapter').value = '';
+        document.getElementById('formTag').value = 'Misread / Silly Trap';
+        document.getElementById('formFont').value = 'font-kalam';
+        updateEditorFont();
+        document.getElementById('handwrittenEditor').innerHTML = '';
+        document.getElementById('formRevised').checked = false;
+        setSlotImage('question', '');
+        setSlotImage('error', '');
+      }
+    }
+
+    function closeEditorModal() {
+      const modal = document.getElementById('editorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveErrorEntry() {
+      const id = document.getElementById('editEntryId').value;
+      const subject = document.getElementById('formSubject').value;
+      const chemBranch = subject === 'Chemistry' ? document.getElementById('formChemBranch').value : '';
+      const chapter = document.getElementById('formChapter').value.trim() || 'General / Uncategorized';
+      const tag = document.getElementById('formTag').value;
+      const fontClass = document.getElementById('formFont').value;
+      const notesHtml = document.getElementById('handwrittenEditor').innerHTML.trim();
+      const revised = document.getElementById('formRevised').checked;
+
+      if (!notesHtml && !tempQuestionImg && !tempErrorImg) {
+        showToast('Add a question image or write your mistake note first!', true);
+        return;
+      }
+
+      if (id) {
+        const idx = entries.findIndex(e => e.id === id);
+        if (idx !== -1) {
+          entries[idx] = {
+            ...entries[idx],
+            subject,
+            chemBranch,
+            chapter,
+            tag,
+            fontClass,
+            notesHtml,
+            questionImg: tempQuestionImg,
+            errorImg: tempErrorImg,
+            revised
+          };
+        }
+        showToast('Mistake log updated!');
+      } else {
+        entries.unshift({
+          id: 'err_' + Date.now(),
+          subject,
+          chemBranch,
+          chapter,
+          tag,
+          fontClass,
+          notesHtml,
+          questionImg: tempQuestionImg,
+          errorImg: tempErrorImg,
+          revised,
+          createdAt: new Date().toISOString()
+        });
+        showToast('Logged to JEE Error Notebook!');
+      }
+
+      persistEntries();
+      closeEditorModal();
+      renderCards();
+    }
+
+    function toggleRevised(id) {
+      const entry = entries.find(e => e.id === id);
+      if (!entry) return;
+      entry.revised = !entry.revised;
+      persistEntries();
+      renderCards();
+      showToast(entry.revised ? 'Marked as Revised / Mastered!' : 'Moved back to Unrevised.');
+    }
+
+    function deleteEntry(id) {
+      entries = entries.filter(e => e.id !== id);
+      persistEntries();
+      renderCards();
+      showToast('Entry deleted.');
+    }
+
+    // ==========================================
+    // RENDER CARDS
+    // ==========================================
+    function getTagBadgeStyle(tag) {
+      if (tag.includes('Misread')) return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+      if (tag.includes('Concept')) return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+      if (tag.includes('Calculation')) return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+      if (tag.includes('Formula')) return 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+      return 'bg-orange-500/15 text-orange-300 border-orange-500/30';
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('entriesGrid');
+      const empty = document.getElementById('emptyState');
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const tagFilter = document.getElementById('tagFilter').value;
+      const unrevisedOnly = document.getElementById('unrevisedOnly').checked;
+
+      const filtered = entries.filter(item => {
+        if (currentSubject !== 'ALL' && item.subject !== currentSubject) return false;
+        if (currentSubject === 'Chemistry' && currentChemBranch !== 'ALL' && item.chemBranch !== currentChemBranch) return false;
+        if (tagFilter !== 'ALL' && item.tag !== tagFilter) return false;
+        if (unrevisedOnly && item.revised) return false;
+        if (query) {
+          const plainNotes = item.notesHtml.replace(/<[^>]*>/g, ' ').toLowerCase();
+          const hay = `${item.subject} ${item.chemBranch} ${item.chapter} ${item.tag} ${plainNotes}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const subjBadge = item.subject === 'Physics'
+          ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+          : item.subject === 'Chemistry'
+          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+          : 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30';
+
+        const branchBadge = item.subject === 'Chemistry' && item.chemBranch
+          ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30">${item.chemBranch}</span>`
+          : '';
+
+        const dateStr = new Date(item.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+
+        const hasImages = item.questionImg || item.errorImg;
+        const imagesHtml = hasImages ? `
+          <div class="grid ${item.questionImg && item.errorImg ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5 mb-3">
+            ${item.questionImg ? `
+              <div class="group relative rounded-xl overflow-hidden border border-slate-700/80 bg-obsidian cursor-zoom-in" onclick="openLightbox('${item.questionImg}')">
+                <span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded bg-black/75 text-[10px] font-semibold text-sky-300 border border-sky-500/30">Question</span>
+                <img src="${item.questionImg}" alt="Question" class="w-full h-44 object-contain group-hover:scale-[1.02] transition" />
+              </div>
+            ` : ''}
+            ${item.errorImg ? `
+              <div class="group relative rounded-xl overflow-hidden border border-rose-500/30 bg-obsidian cursor-zoom-in" onclick="openLightbox('${item.errorImg}')">
+                <span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded bg-black/75 text-[10px] font-semibold text-rose-300 border border-rose-500/30">My Mistake</span>
+                <img src="${item.errorImg}" alt="My Mistake" class="w-full h-44 object-contain group-hover:scale-[1.02] transition" />
+              </div>
+            ` : ''}
+          </div>
+        ` : '';
+
+        return `
+          <article class="rounded-2xl bg-card border ${item.revised ? 'border-emerald-500/30' : 'border-slate-800'} shadow-lg overflow-hidden flex flex-col justify-between transition hover:border-slate-700">
+            <div class="p-4 sm:p-5">
+              <!-- Card Header Badges -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${subjBadge}">${item.subject}</span>
+                  ${branchBadge}
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${getTagBadgeStyle(item.tag)}">${item.tag}</span>
+                </div>
+                <span class="text-[11px] text-slate-500">${dateStr}</span>
+              </div>
+
+              <!-- Chapter Title -->
+              <h3 class="text-sm sm:text-base font-bold text-white mb-3 leading-snug">${escapeHtml(item.chapter)}</h3>
+
+              <!-- Attached Images -->
+              ${imagesHtml}
+
+              <!-- Handwritten Multi-Color Lined Note -->
+              <div class="notebook-card-notes ${item.fontClass || 'font-kalam'} text-lg rounded-xl border border-slate-800/90 text-slate-100 break-words">
+                ${item.notesHtml || '<span class="text-slate-500 text-sm font-sans">No handwritten notes added.</span>'}
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="px-4 py-2.5 bg-slate-900/70 border-t border-slate-800/80 flex items-center justify-between">
+              <button onclick="toggleRevised('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${
+                item.revised
+                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                  : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
+              }">
+                <span>${item.revised ? '✓ Mastered' : '○ Mark Revised'}</span>
+              </button>
+
+              <div class="flex items-center gap-1.5">
+                <button onclick="openEditorModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-sky-300 hover:bg-sky-500/10 transition">Edit</button>
+                <button onclick="deleteEntry('${item.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition">Delete</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // ==========================================
+    // LIGHTBOX & JSON BACKUP
+    // ==========================================
+    function openLightbox(src) {
+      const lb = document.getElementById('lightboxModal');
+      document.getElementById('lightboxImg').src = src;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightboxModal');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    function exportBackup() {
+      const dataStr = JSON.stringify(entries, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `jee-error-notebook-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON downloaded!');
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!Array.isArray(imported)) throw new Error('Invalid format');
+          entries = imported;
+          persistEntries();
+          renderCards();
+          showToast(`Imported ${entries.length} error logs!`);
+        } catch (err) {
+          showToast('Invalid backup JSON file.', true);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // Initialize App with Dual-Vault sync & auto-save safety
+    window.addEventListener('DOMContentLoaded', async () => {
+      updateTabStyles();
+      setupDragAndDrop();
+      await syncFromDualVault();
+      window.addEventListener('beforeunload', () => persistEntries(true));
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) persistEntries(true);
+      });
+    });
+  </script>
 </body>
 </html>
