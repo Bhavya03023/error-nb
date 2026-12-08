@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOUL SOCIETY // JEE Advanced 2028 Digital Error Notebook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #05060b;
+            background-image:
+                radial-gradient(circle at 15% 12%, rgba(0, 212, 255, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 85% 85%, rgba(255, 42, 95, 0.08) 0%, transparent 45%);
+            color: #e2e8f0;
+        }
+        .vault-card {
+            background: rgba(11, 14, 25, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(27, 34, 56, 0.95);
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased pb-16">
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+        <!-- Header -->
+        <header class="vault-card rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-400 via-amber-400 to-rose-500"></div>
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/35">
+                            ERROR NOTEBOOK // ZERO BLIND SPOTS
+                        </span>
+                        <span id="vault-status" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+                            💾 DUAL-VAULT: READY
+                        </span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-white">JEE Mistake & Concept Trap Vault</h1>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Auto-saved in <code class="text-cyan-300">localStorage</code> + <code class="text-amber-300">IndexedDB</code>. Log every trap once and revise before tests.</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="copyNotebookCode()" class="px-3 py-2 rounded-xl bg-cyan-950/70 hover:bg-cyan-900/80 text-cyan-300 border border-cyan-500/40 font-mono text-xs font-bold transition">
+                        Copy Code
+                    </button>
+                    <button onclick="pasteNotebookCode()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700 font-mono text-xs font-bold transition">
+                        Paste Code
+                    </button>
+                    <button onclick="exportNotebookJson()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-mono text-xs font-bold transition">
+                        Export JSON
+                    </button>
+                    <label class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-mono text-xs font-bold transition cursor-pointer">
+                        Import
+                        <input type="file" accept=".json" onchange="importNotebookJson(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <!-- Form + Stats -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <form onsubmit="addMistake(event)" class="lg:col-span-7 vault-card rounded-2xl p-5 space-y-4">
+                <h2 class="text-base font-bold text-white">✍️ Log New Mistake</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-mono text-slate-400 mb-1">Subject / Branch</label>
+                        <select id="err-subject" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <option value="Physics">Physics</option>
+                            <option value="Maths">Maths</option>
+                            <option value="Organic Chemistry" selected>Organic Chemistry</option>
+                            <option value="Physical Chemistry">Physical Chemistry</option>
+                            <option value="Inorganic Chemistry">Inorganic Chemistry</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-400 mb-1">Trap Type</label>
+                        <select id="err-type" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <option value="Concept / Rule Trap">Concept / Rule Trap</option>
+                            <option value="Longest Chain / Locant Trap">Longest Chain / Locant Trap</option>
+                            <option value="Calculation / Sign Slip">Calculation / Sign Slip</option>
+                            <option value="Reading / Edge Case">Reading / Edge Case</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-slate-400 mb-1">Chapter / Topic</label>
+                    <input id="err-topic" type="text" required placeholder="e.g., IUPAC Nomenclature, Conic Sections, Projectile Motion" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-slate-400 mb-1">What went wrong?</label>
+                    <textarea id="err-mistake" rows="2" required placeholder="e.g., Missed terminal =CH2 carbon so counted 7 carbons instead of 8 (oct-7-ene)..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-slate-400 mb-1">Correct Rule / Takeaway</label>
+                    <textarea id="err-fix" rows="2" required placeholder="e.g., Select longest continuous C chain with principal group & unsaturation; give lowest locant to -SO3H." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm transition">
+                    + Save Mistake to Vault
+                </button>
+            </form>
+
+            <!-- Summary & Filter -->
+            <div class="lg:col-span-5 vault-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                <div>
+                    <h2 class="text-base font-bold text-white mb-3">📊 Vault Snapshot</h2>
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                            <div class="text-[11px] font-mono text-slate-400">TOTAL LOGGED</div>
+                            <div id="stat-total" class="text-2xl font-mono font-black text-cyan-400 mt-0.5">0</div>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+                            <div class="text-[11px] font-mono text-slate-400">MASTERED</div>
+                            <div id="stat-mastered" class="text-2xl font-mono font-black text-emerald-400 mt-0.5">0</div>
+                        </div>
+                    </div>
+
+                    <label class="block text-xs font-mono text-slate-400 mb-1.5">Filter by Subject</label>
+                    <select id="filter-subject" onchange="renderEntries()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-400 mb-3">
+                        <option value="ALL">All Subjects</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Maths">Maths</option>
+                        <option value="Organic Chemistry">Organic Chemistry</option>
+                        <option value="Physical Chemistry">Physical Chemistry</option>
+                        <option value="Inorganic Chemistry">Inorganic Chemistry</option>
+                    </select>
+
+                    <input id="search-text" oninput="renderEntries()" type="text" placeholder="Search topic, rule, or mistake..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                </div>
+
+                <div class="text-[11px] font-mono text-slate-400 bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+                    Tip: Re-read unmastered entries for 10 mins before weekly tests so the exact same trap never costs marks twice.
+                </div>
+            </div>
+        </div>
+
+        <!-- Entries List -->
+        <section class="space-y-3" id="entries-list"></section>
+    </div>
+
+    <script>
+        const LS_KEY = 'jee_error_notebook_v2';
+        const DB_NAME = 'JeeErrorNotebookVaultDB';
+        const STORE_NAME = 'error_entries_store';
+
+        const SEED_ENTRIES = [
+            {
+                id: 'seed_1',
+                date: '2026-12-08',
+                subject: 'Physics',
+                type: 'Concept / Rule Trap',
+                topic: 'Projectile Motion — Velocity Change vs Speed Change',
+                mistake: 'Confused magnitude of change in velocity with change in speed on returning to same horizontal level.',
+                fix: 'Returning to same level gives |Δv| = 2u sinθ, while change in speed (|v| - |u|) is 0. At t = 2s and t = 4s for T = 6s, angle 30° repeats symmetrically.',
+                mastered: false
+            },
+            {
+                id: 'seed_2',
+                date: '2026-12-08',
+                subject: 'Organic Chemistry',
+                type: 'Concept / Rule Trap',
+                topic: 'IUPAC Nomenclature — Priority (-COOH vs -CHO)',
+                mistake: 'Treated aldehyde as principal group when both -COOH and -CHO are present.',
+                fix: '-COOH takes priority (-oic acid), and aldehyde carbon in the main chain is prefixed as oxo.',
+                mastered: false
+            }
+        ];
+
+        let entries = loadSync();
+
+        function loadSync() {
+            try {
+                const raw = localStorage.getItem(LS_KEY);
+                if (!raw) return structuredClone(SEED_ENTRIES);
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : structuredClone(SEED_ENTRIES);
+            } catch (e) {
+                return structuredClone(SEED_ENTRIES);
+            }
+        }
+
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) return reject('no idb');
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveToIDB(payload) {
+            try {
+                const db = await openDB();
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                tx.objectStore(STORE_NAME).put(payload, 'notebook_data');
+            } catch (e) {}
+        }
+
+        async function loadFromIDB() {
+            try {
+                const db = await openDB();
+                return await new Promise((resolve) => {
+                    const tx = db.transaction(STORE_NAME, 'readonly');
+                    const req = tx.objectStore(STORE_NAME).get('notebook_data');
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => resolve(null);
+                });
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function persistEntries() {
+            const payload = { updatedAt: Date.now(), items: entries };
+            try {
+                localStorage.setItem(LS_KEY, JSON.stringify(entries));
+                localStorage.setItem(LS_KEY + '_meta', JSON.stringify({ updatedAt: payload.updatedAt }));
+                const el = document.getElementById('vault-status');
+                if (el) el.textContent = '💾 DUAL-VAULT: SAVED';
+            } catch (e) {}
+            saveToIDB(payload);
+        }
+
+        function addMistake(e) {
+            e.preventDefault();
+            const subject = document.getElementById('err-subject').value;
+            const type = document.getElementById('err-type').value;
+            const topic = document.getElementById('err-topic').value.trim();
+            const mistake = document.getElementById('err-mistake').value.trim();
+            const fix = document.getElementById('err-fix').value.trim();
+            if (!topic || !mistake || !fix) return;
+
+            entries.unshift({
+                id: 'err_' + Date.now(),
+                date: new Date().toISOString().slice(0, 10),
+                subject,
+                type,
+                topic,
+                mistake,
+                fix,
+                mastered: false
+            });
+
+            document.getElementById('err-topic').value = '';
+            document.getElementById('err-mistake').value = '';
+            document.getElementById('err-fix').value = '';
+
+            persistEntries();
+            renderEntries();
+            toast('Mistake auto-saved to Error Notebook!', 'ok');
+        }
+
+        function toggleMastered(id) {
+            const item = entries.find(x => x.id === id);
+            if (!item) return;
+            item.mastered = !item.mastered;
+            persistEntries();
+            renderEntries();
+        }
+
+        function deleteEntry(id) {
+            entries = entries.filter(x => x.id !== id);
+            persistEntries();
+            renderEntries();
+            toast('Entry removed.', 'info');
+        }
+
+        function renderEntries() {
+            const subj = document.getElementById('filter-subject').value;
+            const q = document.getElementById('search-text').value.trim().toLowerCase();
+
+            document.getElementById('stat-total').textContent = entries.length;
+            document.getElementById('stat-mastered').textContent = entries.filter(x => x.mastered).length;
+
+            const filtered = entries.filter(item => {
+                const matchSubj = (subj === 'ALL' || item.subject === subj);
+                const blob = `${item.topic} ${item.mistake} ${item.fix} ${item.type}`.toLowerCase();
+                const matchText = (!q || blob.includes(q));
+                return matchSubj && matchText;
+            });
+
+            const list = document.getElementById('entries-list');
+            if (!filtered.length) {
+                list.innerHTML = `<div class="vault-card rounded-2xl p-8 text-center text-slate-400 text-sm">No matching entries found. Log a mistake above to lock it in.</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(item => `
+                <div class="vault-card rounded-2xl p-4 sm:p-5 border ${item.mastered ? 'border-emerald-500/35 opacity-80' : 'border-slate-800'}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">${esc(item.subject)}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/25">${esc(item.type)}</span>
+                            <span class="text-[11px] font-mono text-slate-500">${esc(item.date)}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleMastered('${item.id}')" class="px-2.5 py-1 rounded-lg text-xs font-mono border transition ${item.mastered ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-cyan-400'}">
+                                ${item.mastered ? '✓ Mastered' : 'Mark Mastered'}
+                            </button>
+                            <button onclick="deleteEntry('${item.id}')" class="px-2 py-1 rounded-lg text-xs font-mono text-rose-400 hover:bg-rose-950/50 transition">✕</button>
+                        </div>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">${esc(item.topic)}</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="bg-rose-950/20 border border-rose-500/25 rounded-xl p-3">
+                            <div class="font-mono text-[10px] text-rose-300 uppercase mb-1">Trap / Mistake</div>
+                            <div class="text-slate-200">${esc(item.mistake)}</div>
+                        </div>
+                        <div class="bg-cyan-950/20 border border-cyan-500/25 rounded-xl p-3">
+                            <div class="font-mono text-[10px] text-cyan-300 uppercase mb-1">Rule / Fix</div>
+                            <div class="text-slate-200">${esc(item.fix)}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function copyNotebookCode() {
+            const code = btoa(unescape(encodeURIComponent(JSON.stringify(entries))));
+            navigator.clipboard.writeText(code).then(() => toast('Error Notebook save code copied!', 'ok')).catch(() => prompt('Copy code:', code));
+        }
+
+        function pasteNotebookCode() {
+            const raw = prompt('Paste Error Notebook save code:');
+            if (!raw) return;
+            try {
+                const decoded = JSON.parse(decodeURIComponent(escape(atob(raw.trim()))));
+                if (Array.isArray(decoded)) {
+                    entries = decoded;
+                    persistEntries();
+                    renderEntries();
+                    toast('Error Notebook restored!', 'ok');
+                }
+            } catch (e) {
+                toast('Invalid save code.', 'warn');
+            }
+        }
+
+        function exportNotebookJson() {
+            const blob = new Blob([JSON.stringify(entries, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'jee-error-notebook-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            toast('JSON backup exported.', 'info');
+        }
+
+        function importNotebookJson(ev) {
+            const f = ev.target.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (Array.isArray(data)) {
+                        entries = data;
+                        persistEntries();
+                        renderEntries();
+                        toast('Error Notebook imported!', 'ok');
+                    }
+                } catch (err) {
+                    toast('Invalid JSON file.', 'warn');
+                }
+            };
+            r.readAsText(f);
+        }
+
+        function toast(msg, kind = 'info') {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            const cls = kind === 'ok'
+                ? 'border-emerald-500/50 bg-slate-950 text-emerald-300'
+                : (kind === 'warn' ? 'border-amber-500/50 bg-slate-950 text-amber-300' : 'border-cyan-500/40 bg-slate-950 text-cyan-200');
+            el.className = `px-4 py-2.5 rounded-xl border text-xs font-mono shadow-xl ${cls}`;
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 2800);
+        }
+
+        function esc(s) {
+            return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        window.onload = async function() {
+            const idbData = await loadFromIDB();
+            const lsMeta = JSON.parse(localStorage.getItem(LS_KEY + '_meta') || '{"updatedAt":0}');
+            if (idbData && Array.isArray(idbData.items) && (idbData.updatedAt || 0) > (lsMeta.updatedAt || 0)) {
+                entries = idbData.items;
+            }
+            persistEntries();
+            renderEntries();
+        };
+    </script>
+</body>
+</html>
